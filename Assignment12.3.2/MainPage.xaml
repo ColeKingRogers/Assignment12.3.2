@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Assignment12._3._2.MainPage"
+             xmlns:models="clr-namespace:Assignment12._3._2.Models">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+            <Label Text="Leaderboard" FontSize="32" HorizontalOptions="Center"/>
+            <VerticalStackLayout Spacing="10">
+                <Entry x:Name="NameEntry" Placeholder="Name"/>
+                <Entry x:Name="ScoreEntry" Placeholder="Score" />
+                <Button Text="Add Score" Clicked="OnAddScoreClicked"/>
+            </VerticalStackLayout>
+            <CollectionView ItemsSource="{Binding Leaderboards}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,Auto, Auto" RowDefinitions="Auto,Auto">
+                            <Label Text="{Binding PlayerName}" FontSize="20" Grid.Row="0" Grid.Column="0"/>
+                            <Label Text="{Binding Score}" FontSize="14" Grid.Row="1" Grid.Column="0"/>
+                            <Button Text="Delete" Clicked="OnDeleteScoreClicked" CommandParameter="{Binding }" Grid.RowSpan="2" Grid.Column="2" Margin="5,0"/>
+                            <Button Text="Edit" Clicked="OnEditScoreClicked" CommandParameter="{Binding .}" Grid.RowSpan="2" Grid.Column="1" Margin="5,0"/>                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
